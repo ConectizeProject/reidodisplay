@@ -32,6 +32,6 @@ Abra [http://localhost:3000](http://localhost:3000).
 | `npm start` | sobe o build |
 | `npm run scrape` | reextrai o catálogo do site atual |
 
-## Próximos passos (depois)
+## Próximos passos
 
-GitHub, Vercel e DNS do Registro.br. Detalhes em [docs/dns-registro-br.md](docs/dns-registro-br.md).
+Vercel e DNS do Registro.br. Detalhes em [docs/dns-registro-br.md](docs/dns-registro-br.md).
