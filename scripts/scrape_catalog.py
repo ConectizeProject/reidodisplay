@@ -429,8 +429,6 @@ def download_brand_assets() -> dict[str, str | None]:
     'favicon': ('imagens_do_site/favicon.ico', '/imagens_do_site/favicon.ico'),
     'appleTouch': ('imagens_do_site/apple-touch-icon.png', '/imagens_do_site/apple-touch-icon.png'),
     'logo': ('imagens_do_site/logos-site.png', '/imagens_do_site/logos-site.png'),
-    'seguro': ('imagens_do_site/seguro.gif', '/imagens_do_site/seguro.gif'),
-    'siteSeguro': ('imagens_do_site/site-seguro.png', '/imagens_do_site/site-seguro.png'),
     'pagamento': ('custom/formas-de-pagamento.png', '/custom/formas-de-pagamento.png'),
     'facebook': ('banners_images/logo-face.png', '/banners_images/logo-face.png'),
     'instagram': ('banners_images/logo-instagram.png', '/banners_images/logo-instagram.png'),

@@ -144,31 +144,6 @@ export function SiteFooter ({
               </li>
             ))}
           </ul>
-          <div className='mt-6'>
-            <p className='mb-2 type-brand text-[0.8rem] font-semibold tracking-[0.08em] text-[var(--muted)] uppercase'>
-              Selos de segurança
-            </p>
-            <div className='flex flex-wrap items-center gap-3'>
-              {brand.siteSeguro ? (
-                <Image
-                  src={brand.siteSeguro}
-                  alt='Site seguro'
-                  width={90}
-                  height={40}
-                  className='h-10 w-auto'
-                />
-              ) : null}
-              {brand.seguro ? (
-                <Image
-                  src={brand.seguro}
-                  alt='Seguro'
-                  width={70}
-                  height={40}
-                  className='h-10 w-auto'
-                />
-              ) : null}
-            </div>
-          </div>
         </div>
       </div>
     </footer>

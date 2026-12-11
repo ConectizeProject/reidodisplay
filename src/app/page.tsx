@@ -10,7 +10,7 @@ export default function HomePage () {
     banners.push('/banners_images/02.jpg')
   }
   const uniqueBanners = [...new Set(banners)]
-  const whatsappBanner = `https://wa.me/${catalog.site.whatsappBanner}?text=${encodeURIComponent('contato da loja virtual')}`
+  const whatsappBanner = `https://wa.me/${catalog.site.whatsappBanner}?text=${encodeURIComponent('Olá, vim pelo site da Rei do Display')}`
 
   return (
     <div className='space-y-3'>

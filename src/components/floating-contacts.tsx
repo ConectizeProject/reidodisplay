@@ -2,7 +2,7 @@ import { getSite } from '@/lib/catalog'
 
 export function FloatingContacts () {
   const site = getSite()
-  const whatsapp = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('contato da loja virtual')}`
+  const whatsapp = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Olá, vim pelo site da Rei do Display')}`
 
   return (
     <a
