@@ -32,6 +32,12 @@ Abra [http://localhost:3000](http://localhost:3000).
 | `npm start` | sobe o build |
 | `npm run scrape` | reextrai o catálogo do site atual |
 
+## Deploy
+
+- GitHub: [ConectizeProject/reidodisplay](https://github.com/ConectizeProject/reidodisplay) (branch `main`)
+- Vercel (time Conectize): projeto `reidodisplay` — push em `main` dispara produção
+- Produção: [https://reidodisplay.vercel.app](https://reidodisplay.vercel.app)
+
 ## Próximos passos
 
-Vercel e DNS do Registro.br. Detalhes em [docs/dns-registro-br.md](docs/dns-registro-br.md).
+Apontar o domínio no Registro.br (preservando e-mail). Detalhes em [docs/dns-registro-br.md](docs/dns-registro-br.md).
