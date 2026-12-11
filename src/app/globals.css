@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  /* Brand navy hue ~250; neutrals tinted toward it */
+  /* Brand navy; neutrals stay near-white (low chroma avoids rose cast) */
   --brand: oklch(0.32 0.09 250);
   --brand-deep: oklch(0.24 0.08 250);
-  --brand-soft: oklch(0.94 0.02 250);
+  --brand-soft: oklch(0.97 0.004 250);
   --accent-contact: oklch(0.62 0.17 145);
   --accent-contact-ink: oklch(0.28 0.06 145);
 
-  --background: oklch(0.94 0.01 250);
-  --foreground: oklch(0.28 0.02 250);
-  --surface: oklch(0.99 0.005 250);
-  --muted: oklch(0.48 0.02 250);
-  --border: oklch(0.86 0.015 250);
+  --background: oklch(0.985 0.002 250);
+  --foreground: oklch(0.28 0.015 250);
+  --surface: oklch(0.995 0.001 250);
+  --muted: oklch(0.48 0.015 250);
+  --border: oklch(0.88 0.006 250);
 
   --nav: var(--brand);
-  --nav-text: oklch(0.98 0.01 250);
-  --footer: oklch(0.96 0.012 250);
+  --nav-text: oklch(0.99 0.005 250);
+  --footer: oklch(0.975 0.003 250);
   --green: var(--accent-contact);
   --whatsapp: #25d366;
 
@@ -104,18 +104,13 @@ img {
 .site-header {
   position: relative;
   z-index: 40;
-  background:
-    linear-gradient(
-      180deg,
-      oklch(0.98 0.008 250) 0%,
-      oklch(0.93 0.015 250) 100%
-    );
+  background: var(--surface);
   border-bottom: 1px solid var(--border);
 }
 
 .site-header__utility {
-  border-bottom: 1px solid color-mix(in oklch, var(--border) 80%, transparent);
-  background: color-mix(in oklch, var(--surface) 88%, var(--brand-soft));
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
 }
 
 .site-header__brand-mark {
@@ -208,12 +203,7 @@ img {
 
 .site-footer {
   margin-top: auto;
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in oklch, var(--footer) 70%, var(--brand-soft)) 0%,
-      var(--footer) 40%
-    );
+  background: var(--footer);
   color: var(--foreground);
   border-top: 1px solid var(--border);
 }
@@ -252,13 +242,7 @@ img {
   display: grid;
   align-items: center;
   padding: var(--space-xl) var(--space-lg) calc(var(--space-xl) + 3.5rem);
-  background:
-    linear-gradient(
-      135deg,
-      color-mix(in oklch, var(--brand-soft) 55%, var(--surface)) 0%,
-      var(--surface) 42%,
-      color-mix(in oklch, var(--brand) 4%, var(--surface)) 100%
-    );
+  background: var(--surface);
   border: 1px solid var(--border);
 }
 
