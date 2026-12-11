@@ -2,7 +2,7 @@
 
 Réplica pública em Next.js do site [reidodisplay.com.br](https://www.reidodisplay.com.br/).
 
-Catálogo estático extraído do LojaMestre. Sem login e sem carrinho. Preços sob consulta via WhatsApp.
+Catálogo estático do site público. Sem login e sem carrinho. Preços sob consulta via WhatsApp.
 
 ## Rodar localmente
 

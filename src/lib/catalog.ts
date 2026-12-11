@@ -120,7 +120,7 @@ export function whatsappProductUrl (productName: string): string {
 
 export function whatsappGeneralUrl (message?: string): string {
   const site = getSite()
-  const text = message || 'contato da loja virtual'
+  const text = message || 'Olá, vim pelo site da Rei do Display'
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`
 }
 
