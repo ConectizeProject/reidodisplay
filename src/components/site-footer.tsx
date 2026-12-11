@@ -98,20 +98,6 @@ export function SiteFooter ({
               <Image src={brand.youtube} alt='Youtube' width={32} height={32} />
             ) : null}
           </div>
-          {brand.pagamento ? (
-            <div className='mt-5'>
-              <p className='mb-2 type-brand text-[0.8rem] font-semibold tracking-[0.08em] text-[var(--muted)] uppercase'>
-                Meios de pagamento
-              </p>
-              <Image
-                src={brand.pagamento}
-                alt='Formas de pagamento'
-                width={280}
-                height={40}
-                className='h-10 w-auto max-w-full object-contain'
-              />
-            </div>
-          ) : null}
         </div>
 
         <div>
