@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Roboto } from 'next/font/google'
+import { Saira_Condensed, Source_Sans_3 } from 'next/font/google'
 import { Analytics } from '@/components/analytics'
 import { FloatingContacts } from '@/components/floating-contacts'
 import { SiteFooter } from '@/components/site-footer'
@@ -7,10 +7,18 @@ import { SiteHeader } from '@/components/site-header'
 import { getBrand, getCatalog, getMenu, getSite, whatsappGeneralUrl } from '@/lib/catalog'
 import './globals.css'
 
-const roboto = Roboto({
+const sairaCondensed = Saira_Condensed({
   subsets: ['latin'],
-  weight: ['400', '500', '700'],
+  weight: ['600', '700'],
   display: 'swap',
+  variable: '--font-display',
+})
+
+const sourceSans = Source_Sans_3({
+  subsets: ['latin'],
+  weight: ['400', '600', '700'],
+  display: 'swap',
+  variable: '--font-body',
 })
 
 export async function generateMetadata (): Promise<Metadata> {
@@ -61,8 +69,8 @@ export default function RootLayout ({ children }: LayoutProps<'/'>) {
     .map((page) => ({ path: page.path, h1: page.h1 }))
 
   return (
-    <html lang='pt-BR' className={roboto.className}>
-      <body className='flex min-h-full flex-col antialiased'>
+    <html lang='pt-BR' className={`${sairaCondensed.variable} ${sourceSans.variable}`}>
+      <body className={`${sourceSans.className} flex min-h-full flex-col antialiased`}>
         <Analytics />
         <SiteHeader
           siteName={site.name}
