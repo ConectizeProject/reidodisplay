@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
+import { getSite } from '@/lib/catalog'
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'ERRO 404',
+    absolute: 'Página não encontrada | Rei do Display',
   },
   robots: {
     index: false,
@@ -13,43 +13,52 @@ export const metadata: Metadata = {
 }
 
 export default function NotFound () {
+  const site = getSite()
+
   return (
-    <div className='fixed inset-0 z-[100] flex flex-col items-center justify-start overflow-auto bg-[#ebebeb] px-4 pt-10 text-center'>
-      <Image
-        src='/imagens_do_site/erro-404.png'
-        alt='Erro 404'
-        width={600}
-        height={320}
-        className='mb-6 w-full max-w-[90%] object-contain'
-        priority
-      />
-      <div
-        className='mx-auto w-full max-w-xl text-[14px] leading-5 text-[#333]'
-        style={{ fontFamily: 'Verdana, sans-serif' }}
-      >
-        <p className='font-bold'>
-          Você está tentando acessar uma página que não existe.
-          <br />
-          A página pode ter sido removida ou renomeada.
+    <section className='not-found' aria-labelledby='not-found-title'>
+      <div className='not-found__grid'>
+        <p className='not-found__code m-0' aria-hidden>
+          404
         </p>
-        <p className='mt-4'>
-          Se você acredita que isso é um erro, gentilmente pedimos que acione o
-          suporte.
-        </p>
-        <p className='mt-4'>
-          Atenciosamente,
-          <br />
-          Webmaster
-        </p>
-        <p className='mt-6'>
-          <Link
-            href='/'
-            className='inline-block rounded bg-[#333] px-4 py-2 text-sm font-semibold text-white hover:bg-[#111]'
-          >
-            Voltar para a página inicial
-          </Link>
-        </p>
+        <div className='not-found__inner flex flex-col items-start gap-5 text-left'>
+          <p className='type-brand m-0 text-[0.85rem] font-semibold tracking-[0.14em] text-[var(--muted)] uppercase'>
+            {site.name}
+          </p>
+          <div className='not-found__copy'>
+            <h1
+              id='not-found-title'
+              className='type-brand m-0 text-[clamp(1.75rem,4vw,2.5rem)] font-bold tracking-[0.02em] text-[var(--foreground)]'
+            >
+              Esta página não existe
+            </h1>
+            <p className='mt-3 text-[1.05rem] leading-relaxed text-[var(--foreground)]'>
+              Você está tentando acessar uma página que não existe. A página pode
+              ter sido removida ou renomeada.
+            </p>
+            <p className='mt-3 text-[var(--muted)]'>
+              Se você acredita que isso é um erro, gentilmente pedimos que acione o
+              suporte.
+            </p>
+            <p className='mt-4 text-[var(--muted)]'>
+              Atenciosamente,
+              <br />
+              Webmaster
+            </p>
+          </div>
+          <div className='not-found__actions flex flex-wrap items-center gap-x-5 gap-y-3 pl-12 sm:pl-0'>
+            <Link href='/' className='not-found__cta'>
+              Voltar para a página inicial
+            </Link>
+            <Link href='/contato' className='not-found__secondary'>
+              Falar com o suporte
+            </Link>
+            <Link href='/busca' className='not-found__secondary'>
+              Buscar no catálogo
+            </Link>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
   )
 }
