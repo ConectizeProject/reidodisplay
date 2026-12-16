@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Saira_Condensed, Source_Sans_3 } from 'next/font/google'
+import { Kumbh_Sans } from 'next/font/google'
 import { Analytics } from '@/components/analytics'
 import { FloatingContacts } from '@/components/floating-contacts'
 import { SiteFooter } from '@/components/site-footer'
@@ -7,16 +7,9 @@ import { SiteHeader } from '@/components/site-header'
 import { getBrand, getCatalog, getMenu, getSite, whatsappGeneralUrl } from '@/lib/catalog'
 import './globals.css'
 
-const sairaCondensed = Saira_Condensed({
+const kumbh = Kumbh_Sans({
   subsets: ['latin'],
-  weight: ['600', '700'],
-  display: 'swap',
-  variable: '--font-display',
-})
-
-const sourceSans = Source_Sans_3({
-  subsets: ['latin'],
-  weight: ['400', '600', '700'],
+  weight: ['400', '500', '600', '700'],
   display: 'swap',
   variable: '--font-body',
 })
@@ -55,7 +48,7 @@ export async function generateMetadata (): Promise<Metadata> {
       images: [brand.logo || '/imagens_do_site/logos-site.png'],
     },
     other: {
-      'theme-color': '#002b5e',
+      'theme-color': '#384BFF',
     },
   }
 }
@@ -69,8 +62,8 @@ export default function RootLayout ({ children }: LayoutProps<'/'>) {
     .map((page) => ({ path: page.path, h1: page.h1 }))
 
   return (
-    <html lang='pt-BR' className={`${sairaCondensed.variable} ${sourceSans.variable}`}>
-      <body className={`${sourceSans.className} flex min-h-full flex-col antialiased`}>
+    <html lang='pt-BR' className={kumbh.variable}>
+      <body className={`${kumbh.className} flex min-h-full flex-col antialiased`}>
         <Analytics />
         <SiteHeader
           siteName={site.name}
@@ -83,7 +76,13 @@ export default function RootLayout ({ children }: LayoutProps<'/'>) {
           brand={brand}
         />
         <main className='w-full flex-1'>{children}</main>
-        <SiteFooter site={catalog.site} brand={catalog.brand} pages={institutional} />
+        <SiteFooter
+          site={catalog.site}
+          brand={catalog.brand}
+          pages={institutional}
+          menu={getMenu()}
+          whatsappUrl={whatsappGeneralUrl()}
+        />
         <FloatingContacts />
       </body>
     </html>

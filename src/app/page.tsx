@@ -1,32 +1,31 @@
 import { HomeHero } from '@/components/home-hero'
-import { getCatalog, whatsappGeneralUrl } from '@/lib/catalog'
+import { getBrand, getCatalog, whatsappGeneralUrl } from '@/lib/catalog'
 
 export default function HomePage () {
   const catalog = getCatalog()
   const site = catalog.site
-  const heroImage = '/banners_images/fundo-do-site.jpg'
+  const brand = getBrand()
+  const whatsappUrl = whatsappGeneralUrl()
   const promoBanners = [
-    ...(catalog.home?.banners || []).filter(
-      (src) => !src.includes('logo-') && src !== heroImage,
-    ),
-  ]
+    ...(catalog.home?.banners || []).filter((src) => !src.includes('logo-')),
+  ].filter((src) => src !== '/banners_images/fundo-do-site.jpg')
   if (!promoBanners.includes('/banners_images/02.jpg')) {
     promoBanners.push('/banners_images/02.jpg')
   }
   const uniquePromos = [...new Set(promoBanners)]
-  const whatsappUrl = whatsappGeneralUrl()
 
   return (
-    <div className='space-y-0'>
+    <div>
       <HomeHero
         siteName={site.name}
         tagline={site.tagline || 'Especializada em telas para celular'}
+        description={site.description}
         phone={site.phone}
         whatsappUrl={whatsappUrl}
-        imageSrc={heroImage}
+        logo={brand.logo || '/imagens_do_site/logos-site.png'}
       />
 
-      <div className='shop-width space-y-3 px-3 py-4 md:px-4'>
+      <div className='infotek-container home-promos'>
         {uniquePromos.map((src) => {
           const isPromo = src.includes('02.jpg')
           const image = (

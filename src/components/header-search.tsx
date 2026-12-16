@@ -20,7 +20,7 @@ export function HeaderSearch ({
     <div className='site-header__search-wrap'>
       <button
         type='button'
-        className='site-header__icon-btn'
+        className='site-header__search-btn'
         aria-label={isOpen ? 'Fechar busca' : 'Abrir busca'}
         aria-expanded={isOpen}
         aria-controls={panelId}
@@ -31,7 +31,6 @@ export function HeaderSearch ({
       <div
         id={panelId}
         className='site-header__search-panel'
-        data-open={isOpen}
         hidden={!isOpen}
       >
         <form action='/busca' method='get' role='search'>
@@ -47,7 +46,7 @@ export function HeaderSearch ({
             placeholder='Buscar peça, modelo ou categoria'
             className='site-header__search-input'
           />
-          <button type='submit' className='site-header__search-submit'>
+          <button type='submit' className='theme-btn site-header__search-go'>
             Buscar
           </button>
         </form>
@@ -59,13 +58,13 @@ export function HeaderSearch ({
 function SearchIcon () {
   return (
     <svg
-      width='20'
-      height='20'
+      width='18'
+      height='18'
       viewBox='0 0 24 24'
       fill='none'
       aria-hidden
       stroke='currentColor'
-      strokeWidth='2'
+      strokeWidth='1.8'
       strokeLinecap='round'
       strokeLinejoin='round'
     >
