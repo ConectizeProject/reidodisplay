@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { Catalog, MenuItem } from '@/lib/types'
 import { formatPhone, getSocialLinks, telHref } from '@/lib/contact'
+import { formatNavLabel, getHeaderServices } from '@/lib/nav'
 
 export function SiteFooter ({
   site,
@@ -19,12 +20,13 @@ export function SiteFooter ({
   const phoneLabel = formatPhone(site.phone)
   const phoneLink = telHref(site.phone)
   const socialLinks = getSocialLinks(brand)
+  const services = getHeaderServices(menu)
   const quickLinks = [
     { href: '/', label: 'Página inicial' },
     { href: '/contato', label: 'Fale conosco' },
     ...pages.slice(0, 5).map((page) => ({
       href: `/${page.path}`,
-      label: page.h1 || page.path,
+      label: formatNavLabel(page.h1 || page.path),
     })),
   ]
 
@@ -100,9 +102,9 @@ export function SiteFooter ({
           </div>
 
           <div className='site-footer__col'>
-            <h3 className='site-footer__heading'>Categorias</h3>
+            <h3 className='site-footer__heading'>Serviços</h3>
             <ul className='site-footer__list'>
-              {menu.slice(0, 6).map((item) => (
+              {services.slice(0, 6).map((item) => (
                 <li key={item.path}>
                   <Link href={`/${item.path}`}>
                     <span aria-hidden>›</span> {item.name}

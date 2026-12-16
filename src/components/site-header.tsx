@@ -1,8 +1,12 @@
+'use client'
+
 import Image from 'next/image'
 import Link from 'next/link'
+import { useEffect, useId, useRef, useState } from 'react'
 import type { MenuItem } from '@/lib/types'
 import { HeaderSearch } from '@/components/header-search'
 import { formatPhone, getSocialLinks, telHref } from '@/lib/contact'
+import { getHeaderServices } from '@/lib/nav'
 
 export function SiteHeader ({
   siteName,
@@ -26,6 +30,27 @@ export function SiteHeader ({
   const phoneLabel = formatPhone(phone)
   const phoneLink = telHref(phone)
   const socialLinks = getSocialLinks(brand)
+  const services = getHeaderServices(menu)
+  const [isServicesOpen, setIsServicesOpen] = useState(false)
+  const servicesId = useId()
+  const servicesRef = useRef<HTMLLIElement>(null)
+
+  useEffect(() => {
+    function onPointerDown (event: MouseEvent) {
+      if (!servicesRef.current?.contains(event.target as Node)) {
+        setIsServicesOpen(false)
+      }
+    }
+    function onKeyDown (event: KeyboardEvent) {
+      if (event.key === 'Escape') setIsServicesOpen(false)
+    }
+    document.addEventListener('mousedown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [])
 
   return (
     <header className='site-header'>
@@ -78,40 +103,73 @@ export function SiteHeader ({
 
           <nav className='site-header__nav' aria-label='Menu principal'>
             <ul className='site-header__menu'>
-              <li>
-                <Link href='/' className='site-header__link'>
-                  Início
-                </Link>
+              <li
+                ref={servicesRef}
+                className='site-header__item site-header__item--services'
+                data-open={isServicesOpen}
+                onMouseEnter={() => {
+                  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                    setIsServicesOpen(true)
+                  }
+                }}
+                onMouseLeave={() => {
+                  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                    setIsServicesOpen(false)
+                  }
+                }}
+              >
+                <button
+                  type='button'
+                  className='site-header__link site-header__link--button'
+                  aria-expanded={isServicesOpen}
+                  aria-controls={servicesId}
+                  onClick={() => {
+                    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+                    if (canHover) {
+                      setIsServicesOpen(true)
+                      return
+                    }
+                    setIsServicesOpen((value) => !value)
+                  }}
+                >
+                  Serviços
+                  <ChevronIcon />
+                </button>
+                <div
+                  id={servicesId}
+                  className='site-header__mega'
+                  hidden={!isServicesOpen}
+                >
+                  <ul className='site-header__mega-list'>
+                    {services.map((item) => (
+                      <li key={item.path} className='site-header__mega-item'>
+                        <Link
+                          href={`/${item.path}`}
+                          className='site-header__mega-title'
+                          onClick={() => setIsServicesOpen(false)}
+                        >
+                          {item.name}
+                        </Link>
+                        {item.children.length > 0 ? (
+                          <ul className='site-header__mega-children'>
+                            {item.children.map((child) => (
+                              <li key={child.path}>
+                                <Link
+                                  href={`/${child.path}`}
+                                  className='site-header__mega-child'
+                                  onClick={() => setIsServicesOpen(false)}
+                                >
+                                  {child.name}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : null}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </li>
-              {menu.map((item) => {
-                const hasChildren = item.children.length > 0
-                return (
-                  <li key={item.path} className='site-header__item'>
-                    <Link href={`/${item.path}`} className='site-header__link'>
-                      {item.name}
-                      {hasChildren ? (
-                        <i className='site-header__chevron' aria-hidden>
-                          ▾
-                        </i>
-                      ) : null}
-                    </Link>
-                    {hasChildren ? (
-                      <ul className='site-header__dropdown'>
-                        {item.children.map((child) => (
-                          <li key={child.path}>
-                            <Link
-                              href={`/${child.path}`}
-                              className='site-header__dropdown-link'
-                            >
-                              {child.name}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </li>
-                )
-              })}
               <li>
                 <Link href='/contato' className='site-header__link'>
                   Contato
@@ -134,6 +192,27 @@ export function SiteHeader ({
         </div>
       </div>
     </header>
+  )
+}
+
+function ChevronIcon () {
+  return (
+    <svg
+      className='site-header__chevron'
+      width='14'
+      height='14'
+      viewBox='0 0 24 24'
+      fill='none'
+      aria-hidden
+    >
+      <path
+        d='M6 9l6 6 6-6'
+        stroke='currentColor'
+        strokeWidth='2.4'
+        strokeLinecap='round'
+        strokeLinejoin='round'
+      />
+    </svg>
   )
 }
 
