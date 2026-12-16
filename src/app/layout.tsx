@@ -77,8 +77,6 @@ export default function RootLayout ({ children }: LayoutProps<'/'>) {
           tagline={site.tagline}
           phone={site.phone}
           email={site.email}
-          address={site.address}
-          hours={site.hours}
           whatsappUrl={whatsappGeneralUrl()}
           logo={brand.logo || '/imagens_do_site/logos-site.png'}
           menu={getMenu()}
