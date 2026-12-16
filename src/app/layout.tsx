@@ -74,12 +74,17 @@ export default function RootLayout ({ children }: LayoutProps<'/'>) {
         <Analytics />
         <SiteHeader
           siteName={site.name}
+          tagline={site.tagline}
           phone={site.phone}
+          email={site.email}
+          address={site.address}
+          hours={site.hours}
           whatsappUrl={whatsappGeneralUrl()}
           logo={brand.logo || '/imagens_do_site/logos-site.png'}
           menu={getMenu()}
+          brand={brand}
         />
-        <main className='shop-width w-full flex-1 px-3 py-4 md:px-4'>{children}</main>
+        <main className='w-full flex-1'>{children}</main>
         <SiteFooter site={catalog.site} brand={catalog.brand} pages={institutional} />
         <FloatingContacts />
       </body>

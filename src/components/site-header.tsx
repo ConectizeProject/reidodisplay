@@ -1,75 +1,77 @@
-'use client'
-
 import Image from 'next/image'
 import Link from 'next/link'
-import { useId, useState } from 'react'
 import type { MenuItem } from '@/lib/types'
 import { SearchForm } from '@/components/search-form'
-
-function formatPhone (phone: string) {
-  const digits = phone.replace(/\D/g, '')
-  if (digits.length === 10) {
-    return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`
-  }
-  if (digits.length === 11) {
-    return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`
-  }
-  return phone
-}
+import { formatPhone, getSocialLinks, telHref } from '@/lib/contact'
 
 export function SiteHeader ({
   siteName,
+  tagline,
   phone,
+  email,
+  address,
+  hours,
   whatsappUrl,
   logo,
   menu,
+  brand,
 }: {
   siteName: string
+  tagline: string
   phone: string
+  email: string
+  address: string
+  hours: string
   whatsappUrl: string
   logo: string
   menu: MenuItem[]
+  brand: Record<string, string | null>
 }) {
-  const [isOpen, setIsOpen] = useState(false)
-  const menuId = useId()
   const phoneLabel = formatPhone(phone)
+  const phoneLink = telHref(phone)
+  const socialLinks = getSocialLinks(brand)
 
   return (
     <header className='site-header'>
-      <div className='site-header__utility hidden md:block'>
-        <div className='shop-width flex items-center justify-between gap-4 px-4 py-2 text-[0.8125rem] text-[var(--muted)]'>
-          <p className='m-0'>
-            <span className='type-brand text-[0.9rem] font-semibold tracking-[0.06em] text-[var(--brand)] uppercase'>
-              {siteName}
+      <div className='site-header__utility'>
+        <div className='shop-width flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-3 py-2 text-[0.75rem] text-white/85 md:px-4 md:text-[0.8125rem]'>
+          <p className='m-0 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1'>
+            <span className='truncate'>{address}</span>
+            <span className='hidden text-white/35 sm:inline' aria-hidden>
+              |
             </span>
-            <span className='mx-2 text-[var(--border)]' aria-hidden>
-              ·
+            <span className='hidden sm:inline'>{hours}</span>
+            <span className='hidden text-white/35 md:inline' aria-hidden>
+              |
             </span>
-            <a href={`tel:${phone}`} className='text-[var(--foreground)] hover:underline'>
-              {phoneLabel}
+            <a
+              href={`mailto:${email}`}
+              className='hidden hover:text-white hover:underline md:inline'
+            >
+              {email}
             </a>
           </p>
-          <nav aria-label='Atalhos' className='flex items-center gap-5'>
-            <a
-              href={whatsappUrl}
-              target='_blank'
-              rel='noreferrer'
-              className='hover:underline'
-            >
-              WhatsApp
-            </a>
-            <Link href='/contato' className='hover:underline'>
-              Contato
-            </Link>
+          <nav aria-label='Redes sociais' className='flex items-center gap-3'>
+            {socialLinks.map((item) => (
+              <a
+                key={item.key}
+                href={item.href || undefined}
+                target='_blank'
+                rel='noreferrer'
+                className='font-semibold tracking-wide text-white/90 hover:text-white hover:underline'
+              >
+                {item.label}
+              </a>
+            ))}
           </nav>
         </div>
       </div>
 
-      <div className='shop-width px-4 py-4 md:py-5'>
-        <div className='grid items-center gap-4 md:grid-cols-[minmax(0,220px)_minmax(0,1fr)_minmax(0,200px)]'>
+      <div className='site-header__main shop-width px-3 py-3 md:px-4 md:py-4'>
+        <div className='grid items-center gap-3 md:grid-cols-[minmax(0,200px)_minmax(0,1fr)_minmax(0,220px)] md:gap-5'>
           <Link
             href='/'
-            className='inline-flex flex-col items-center gap-1 justify-self-center md:items-start md:justify-self-start'
+            className='inline-flex flex-col items-start gap-0.5 justify-self-start'
             title={siteName}
           >
             <Image
@@ -77,110 +79,81 @@ export function SiteHeader ({
               alt={siteName}
               width={210}
               height={90}
-              className='h-[72px] w-auto object-contain md:h-[88px]'
+              className='h-[56px] w-auto object-contain md:h-[78px]'
               priority
             />
-            <span className='site-header__brand-mark text-[0.7rem] md:sr-only'>
+            <span className='site-header__brand-mark text-[0.68rem] md:text-[0.72rem]'>
               {siteName}
             </span>
+            <span className='sr-only'>{tagline}</span>
           </Link>
 
           <SearchForm />
 
-          <a
-            href={whatsappUrl}
-            target='_blank'
-            rel='noreferrer'
-            className='hidden flex-col items-end justify-center gap-0.5 text-right md:flex'
-          >
-            <span className='type-brand text-[0.7rem] font-semibold tracking-[0.12em] text-[var(--muted)] uppercase'>
-              Fale conosco
-            </span>
-            <span className='text-[0.95rem] font-semibold text-[var(--foreground)]'>
-              Sob consulta
-            </span>
-            <span className='mt-1 inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold text-[var(--accent-contact-ink)]'>
+          <div className='flex items-center justify-between gap-3 md:flex-col md:items-end md:justify-center md:gap-0.5 md:text-right'>
+            <div>
+              <p className='type-brand m-0 text-[0.68rem] font-semibold tracking-[0.12em] text-[var(--muted)] uppercase'>
+                Atendimento
+              </p>
+              <a
+                href={phoneLink}
+                className='type-brand text-[1.05rem] font-bold tracking-[0.02em] text-[var(--brand)] hover:underline md:text-[1.15rem]'
+              >
+                {phoneLabel}
+              </a>
+            </div>
+            <a
+              href={whatsappUrl}
+              target='_blank'
+              rel='noreferrer'
+              className='inline-flex items-center gap-1.5 bg-[var(--whatsapp)] px-3 py-2 text-[0.78rem] font-semibold text-white transition-[filter] duration-150 hover:brightness-95 md:mt-2'
+            >
               <span
-                className='inline-block h-2 w-2 bg-[var(--whatsapp)]'
+                className='inline-block h-2 w-2 bg-white'
                 aria-hidden
               />
               WhatsApp
-            </span>
-          </a>
+            </a>
+          </div>
         </div>
       </div>
 
       <nav className='site-header__nav' aria-label='Categorias'>
-        <div className='shop-width px-2 md:px-3'>
-          <div className='md:hidden'>
-            <button
-              type='button'
-              className='flex w-full items-center justify-between px-3 py-3 type-brand text-[0.95rem] font-semibold tracking-[0.08em] uppercase'
-              aria-expanded={isOpen}
-              aria-controls={menuId}
-              onClick={() => setIsOpen((value) => !value)}
-            >
-              <span>Todas as categorias</span>
-              <span aria-hidden className='text-lg leading-none'>
-                {isOpen ? '−' : '+'}
-              </span>
-            </button>
-          </div>
-
-          <div
-            id={menuId}
-            className='site-header__menu-panel'
-            data-open={isOpen}
-          >
-            <ul className='flex flex-col md:flex-row md:flex-wrap md:items-stretch md:justify-center'>
-              <li className='group relative hidden md:block'>
-                <span className='flex cursor-default items-center gap-2 px-3 py-3 type-brand text-[0.8125rem] font-semibold tracking-[0.08em] uppercase opacity-90'>
-                  Categorias
-                </span>
-                <ul className='site-header__dropdown absolute left-0 z-30 hidden min-w-[240px] py-2 group-hover:block group-focus-within:block'>
-                  {menu.map((item) => (
-                    <li key={`all-${item.path}`}>
-                      <Link
-                        href={`/${item.path}`}
-                        className='site-header__nav-link block px-4 py-2 text-[0.875rem]'
-                      >
-                        {item.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-
-              {menu.map((item) => (
-                <li
-                  key={item.path}
-                  className='group relative border-t border-white/10 md:border-t-0'
+        <div className='shop-width px-0 md:px-2'>
+          <ul className='site-header__menu-scroll flex items-stretch'>
+            {menu.map((item) => (
+              <li key={item.path} className='group relative shrink-0'>
+                <Link
+                  href={`/${item.path}`}
+                  className='site-header__nav-link block whitespace-nowrap px-3 py-2.5 type-brand text-[0.72rem] font-semibold tracking-[0.04em] uppercase md:px-3.5 md:py-3 md:text-[0.75rem]'
                 >
-                  <Link
-                    href={`/${item.path}`}
-                    className='site-header__nav-link block px-2.5 py-2.5 type-brand text-[0.75rem] font-semibold tracking-[0.04em] uppercase md:py-3'
-                    onClick={() => setIsOpen(false)}
-                  >
-                    {item.name}
-                  </Link>
-                  {item.children.length > 0 ? (
-                    <ul className='site-header__dropdown absolute left-0 z-30 hidden min-w-[220px] py-2 group-hover:block group-focus-within:block'>
-                      {item.children.map((child) => (
-                        <li key={child.path}>
-                          <Link
-                            href={`/${child.path}`}
-                            className='site-header__nav-link block px-4 py-2 text-[0.875rem] font-normal normal-case tracking-normal'
-                          >
-                            {child.name}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </li>
-              ))}
-            </ul>
-          </div>
+                  {item.name}
+                </Link>
+                {item.children.length > 0 ? (
+                  <ul className='site-header__dropdown absolute left-0 z-30 hidden min-w-[220px] py-2 group-hover:block group-focus-within:block'>
+                    {item.children.map((child) => (
+                      <li key={child.path}>
+                        <Link
+                          href={`/${child.path}`}
+                          className='site-header__nav-link block px-4 py-2 text-[0.875rem] font-normal normal-case tracking-normal'
+                        >
+                          {child.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </li>
+            ))}
+            <li className='shrink-0'>
+              <Link
+                href='/contato'
+                className='site-header__nav-link block whitespace-nowrap px-3 py-2.5 type-brand text-[0.72rem] font-semibold tracking-[0.04em] uppercase md:px-3.5 md:py-3 md:text-[0.75rem]'
+              >
+                Contato
+              </Link>
+            </li>
+          </ul>
         </div>
       </nav>
     </header>

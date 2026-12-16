@@ -3,10 +3,11 @@
 :root {
   /* Brand navy; neutrals stay near-white (low chroma avoids rose cast) */
   --brand: oklch(0.32 0.09 250);
-  --brand-deep: oklch(0.24 0.08 250);
+  --brand-deep: oklch(0.22 0.08 250);
   --brand-soft: oklch(0.97 0.004 250);
   --accent-contact: oklch(0.62 0.17 145);
   --accent-contact-ink: oklch(0.28 0.06 145);
+  --accent-warm: oklch(0.9 0.08 95);
 
   --background: oklch(0.985 0.002 250);
   --foreground: oklch(0.28 0.015 250);
@@ -16,7 +17,7 @@
 
   --nav: var(--brand);
   --nav-text: oklch(0.99 0.005 250);
-  --footer: oklch(0.975 0.003 250);
+  --footer: var(--brand-deep);
   --green: var(--accent-contact);
   --whatsapp: #25d366;
 
@@ -109,8 +110,11 @@ img {
 }
 
 .site-header__utility {
+  background: var(--brand-deep);
+}
+
+.site-header__main {
   border-bottom: 1px solid var(--border);
-  background: var(--background);
 }
 
 .site-header__brand-mark {
@@ -139,6 +143,22 @@ img {
 .site-header__nav {
   background: var(--nav);
   color: var(--nav-text);
+}
+
+.site-header__menu-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklch, var(--nav-text) 35%, transparent) transparent;
+}
+
+.site-header__menu-scroll::-webkit-scrollbar {
+  height: 3px;
+}
+
+.site-header__menu-scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in oklch, var(--nav-text) 35%, transparent);
 }
 
 .site-header__nav-link {
@@ -174,38 +194,15 @@ img {
   }
 }
 
-.site-header__menu-panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows var(--motion-med) var(--ease-out-expo);
-}
-
-.site-header__menu-panel[data-open="true"] {
-  grid-template-rows: 1fr;
-}
-
-.site-header__menu-panel > ul {
-  overflow: hidden;
-  min-height: 0;
-}
-
-@media (min-width: 768px) {
-  .site-header__menu-panel,
-  .site-header__menu-panel[data-open="true"],
-  .site-header__menu-panel[data-open="false"] {
-    grid-template-rows: 1fr;
-  }
-
-  .site-header__menu-panel > ul {
-    overflow: visible;
-  }
-}
-
 .site-footer {
   margin-top: auto;
   background: var(--footer);
-  color: var(--foreground);
-  border-top: 1px solid var(--border);
+  color: oklch(0.97 0.01 250);
+}
+
+.site-footer__newsletter {
+  background: color-mix(in oklch, var(--brand) 88%, black);
+  border-bottom: 1px solid color-mix(in oklch, white 12%, transparent);
 }
 
 .site-footer__brand-name {
@@ -214,7 +211,7 @@ img {
   letter-spacing: 0.03em;
   text-transform: uppercase;
   font-size: var(--type-subhead);
-  color: var(--brand);
+  color: white;
 }
 
 .site-footer a:hover {
@@ -233,6 +230,149 @@ img {
 
 .site-footer__newsletter-btn:active {
   transform: translateY(1px);
+}
+
+/* Home hero */
+.home-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: min(68vh, 34rem);
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  color: white;
+}
+
+.home-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-position: center 20%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transform: scale(1.04);
+  animation: home-hero-ken 1.1s var(--ease-out-expo) both;
+}
+
+.home-hero__veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      115deg,
+      color-mix(in oklch, var(--brand-deep) 94%, transparent) 0%,
+      color-mix(in oklch, var(--brand-deep) 86%, transparent) 42%,
+      color-mix(in oklch, var(--brand-deep) 72%, transparent) 100%
+    ),
+    linear-gradient(
+      to top,
+      color-mix(in oklch, var(--brand-deep) 70%, transparent),
+      color-mix(in oklch, var(--brand-deep) 35%, transparent) 55%
+    );
+}
+
+.home-hero__content {
+  width: 100%;
+  padding: clamp(1.75rem, 4.5vw, 3.25rem) 1rem;
+}
+
+.home-hero__brand {
+  margin: 0 0 0.65rem;
+  font-size: clamp(2.2rem, 7vw, 3.8rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 0.95;
+  animation: home-hero-rise var(--motion-med) var(--ease-out-expo) both;
+}
+
+.home-hero__title {
+  margin: 0;
+  max-width: 20ch;
+  font-size: clamp(1.2rem, 3.4vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: color-mix(in oklch, white 92%, transparent);
+  animation: home-hero-rise var(--motion-med) var(--ease-out-expo) 70ms both;
+}
+
+.home-hero__lead {
+  margin: 1rem 0 0;
+  max-width: 36ch;
+  font-size: clamp(0.98rem, 2.4vw, 1.12rem);
+  line-height: 1.45;
+  color: color-mix(in oklch, white 88%, transparent);
+  animation: home-hero-rise var(--motion-med) var(--ease-out-expo) 120ms both;
+}
+
+.home-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.35rem;
+  animation: home-hero-rise var(--motion-med) var(--ease-out-expo) 170ms both;
+}
+
+.home-hero__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.7rem 1.15rem;
+  font-family: var(--font-display), "Saira Condensed", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: transform var(--motion-fast) var(--ease-out-expo),
+    background-color var(--motion-fast) var(--ease-out-expo),
+    border-color var(--motion-fast) var(--ease-out-expo);
+}
+
+.home-hero__cta--primary {
+  background: var(--whatsapp);
+  color: white;
+}
+
+.home-hero__cta--primary:hover {
+  filter: brightness(0.95);
+}
+
+.home-hero__cta--ghost {
+  border: 1px solid color-mix(in oklch, white 55%, transparent);
+  color: white;
+  background: color-mix(in oklch, white 8%, transparent);
+}
+
+.home-hero__cta--ghost:hover {
+  background: color-mix(in oklch, white 16%, transparent);
+}
+
+.home-hero__cta:active {
+  transform: translateY(1px);
+}
+
+@keyframes home-hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.7rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes home-hero-ken {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1.04);
+  }
 }
 
 .not-found {
@@ -333,17 +473,26 @@ img {
 
 @media (prefers-reduced-motion: reduce) {
   .site-header__nav-link::after,
-  .site-header__menu-panel,
   .site-header__search input,
   .site-footer__newsletter-btn,
+  .home-hero__cta,
   .not-found__cta {
     transition: none;
   }
 
+  .home-hero__media,
+  .home-hero__brand,
+  .home-hero__title,
+  .home-hero__lead,
+  .home-hero__actions,
   .not-found__code,
   .not-found__copy,
   .not-found__actions {
     animation: none;
+  }
+
+  .home-hero__media {
+    transform: none;
   }
 }
 
