@@ -1,27 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  /* Infotek palette — fidelidade visual à referência */
-  --infotek-blue: #384bff;
-  --infotek-dark: #0f0d1d;
-  --infotek-grey: #585858;
-  --infotek-soft: #f4f6ff;
-
-  --brand: var(--infotek-blue);
-  --brand-deep: var(--infotek-dark);
-  --brand-soft: var(--infotek-soft);
+  --brand: #384bff;
+  --brand-deep: #0f0d1d;
+  --brand-soft: #f4f6ff;
   --accent-contact: #25d366;
   --accent-contact-ink: #128c7e;
 
   --background: #ffffff;
-  --foreground: var(--infotek-dark);
+  --foreground: var(--brand-deep);
   --surface: #ffffff;
-  --muted: var(--infotek-grey);
+  --muted: #585858;
   --border: #e8e8ef;
 
-  --nav: var(--infotek-dark);
+  --nav: var(--brand-deep);
   --nav-text: #ffffff;
-  --footer: var(--infotek-dark);
+  --footer: var(--brand-deep);
   --green: var(--accent-contact);
   --whatsapp: #25d366;
 
@@ -82,7 +76,7 @@ img {
   height: auto;
 }
 
-.infotek-container,
+.site-container,
 .shop-width {
   width: 100%;
   max-width: var(--shop-width);
@@ -118,7 +112,7 @@ img {
   min-height: 64px;
   padding: 24px 40px;
   border: 0;
-  background: var(--infotek-blue);
+  background: var(--brand);
   color: #fff;
   font-size: 16px;
   font-weight: 600;
@@ -134,7 +128,7 @@ img {
   position: absolute;
   inset: 0;
   width: 0;
-  background: var(--infotek-dark);
+  background: var(--brand-deep);
   z-index: -1;
   transition: width var(--motion-med) var(--ease-out-expo);
 }
@@ -145,11 +139,11 @@ img {
 
 .theme-btn--light {
   background: #fff;
-  color: var(--infotek-dark);
+  color: var(--brand-deep);
 }
 
 .theme-btn--light::before {
-  background: var(--infotek-dark);
+  background: var(--brand-deep);
 }
 
 .theme-btn--light:hover {
@@ -174,14 +168,14 @@ img {
   height: 1.15em;
 }
 
-/* ========== HEADER (Infotek) ========== */
+/* ========== HEADER ========== */
 .site-header {
   position: relative;
   z-index: 50;
 }
 
 .site-header__top {
-  background: var(--infotek-dark);
+  background: var(--brand-deep);
   color: #fff;
 }
 
@@ -286,7 +280,7 @@ img {
   font-weight: 600;
   line-height: 28px;
   text-transform: none;
-  color: var(--infotek-dark);
+  color: var(--brand-deep);
   cursor: pointer;
 }
 
@@ -297,13 +291,13 @@ img {
 .site-header__link:hover,
 .site-header__link:focus-visible,
 .site-header__item--services[data-open='true'] > .site-header__link {
-  color: var(--infotek-blue);
+  color: var(--brand);
 }
 
 .site-header__chevron {
   display: block;
   flex-shrink: 0;
-  color: var(--infotek-blue);
+  color: var(--brand);
   transition: transform var(--motion-fast) var(--ease-out-expo);
 }
 
@@ -338,11 +332,11 @@ img {
   margin-bottom: 6px;
   font-size: 15px;
   font-weight: 700;
-  color: var(--infotek-dark);
+  color: var(--brand-deep);
 }
 
 .site-header__mega-title:hover {
-  color: var(--infotek-blue);
+  color: var(--brand);
 }
 
 .site-header__mega-children {
@@ -358,15 +352,15 @@ img {
   display: inline-flex;
   padding: 4px 10px;
   border: 1px solid var(--border);
-  background: var(--infotek-soft);
+  background: var(--brand-soft);
   font-size: 13px;
   font-weight: 500;
-  color: var(--infotek-grey);
+  color: var(--muted);
 }
 
 .site-header__mega-child:hover {
-  border-color: var(--infotek-blue);
-  color: var(--infotek-blue);
+  border-color: var(--brand);
+  color: var(--brand);
   background: #fff;
 }
 
@@ -384,12 +378,12 @@ img {
   height: 40px;
   border: 0;
   background: transparent;
-  color: var(--infotek-dark);
+  color: var(--brand-deep);
   cursor: pointer;
 }
 
 .site-header__search-btn:hover {
-  color: var(--infotek-blue);
+  color: var(--brand);
 }
 
 .site-header__search-wrap {
@@ -423,7 +417,7 @@ img {
 }
 
 .site-header__search-input:focus {
-  border-color: var(--infotek-blue);
+  border-color: var(--brand);
 }
 
 .site-header__search-go {
@@ -439,7 +433,7 @@ img {
   gap: 8px;
   min-height: 44px;
   padding: 10px 18px;
-  background: var(--infotek-blue);
+  background: var(--brand);
   color: #fff;
   font-size: 14px;
   font-weight: 600;
@@ -447,7 +441,7 @@ img {
 }
 
 .site-header__cta:hover {
-  background: var(--infotek-dark);
+  background: var(--brand-deep);
 }
 
 .site-header__cta--whatsapp {
@@ -586,7 +580,7 @@ img {
   }
 }
 
-/* ========== HERO (Infotek) ========== */
+/* ========== HERO ========== */
 .home-hero {
   position: relative;
   overflow: hidden;
@@ -649,7 +643,7 @@ img {
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--infotek-blue);
+  color: var(--brand);
 }
 
 .home-hero__eyebrow-pill {
@@ -658,7 +652,7 @@ img {
   top: 4px;
   width: 40px;
   height: 16px;
-  border: 2px solid var(--infotek-blue);
+  border: 2px solid var(--brand);
   border-radius: 999px;
 }
 
@@ -670,7 +664,7 @@ img {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--infotek-blue);
+  background: var(--brand);
 }
 
 .home-hero__title {
@@ -678,7 +672,7 @@ img {
   font-size: clamp(2rem, 5.6vw, 4.2rem);
   font-weight: 700;
   line-height: 1.12;
-  color: var(--infotek-dark);
+  color: var(--brand-deep);
 }
 
 .home-hero__lead {
@@ -687,7 +681,7 @@ img {
   font-size: 17px;
   font-weight: 500;
   line-height: 1.6;
-  color: var(--infotek-grey);
+  color: var(--muted);
 }
 
 .home-hero__actions {
@@ -702,7 +696,7 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 18px;
-  color: var(--infotek-dark);
+  color: var(--brand-deep);
   line-height: 1;
 }
 
@@ -714,7 +708,7 @@ img {
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background: var(--infotek-blue);
+  background: var(--brand);
   color: #fff;
   flex-shrink: 0;
   align-self: center;
@@ -812,7 +806,7 @@ img {
 }
 
 .home-marquee {
-  background: var(--infotek-blue);
+  background: var(--brand);
   overflow: hidden;
   height: 84px;
 }
@@ -932,13 +926,13 @@ img {
   }
 }
 
-/* ========== FOOTER (Infotek) ========== */
+/* ========== FOOTER ========== */
 .site-footer {
   margin-top: auto;
 }
 
 .site-footer__cta {
-  background: var(--infotek-blue);
+  background: var(--brand);
   color: #fff;
 }
 
@@ -964,7 +958,7 @@ img {
 }
 
 .site-footer__widgets {
-  background: var(--infotek-dark);
+  background: var(--brand-deep);
   color: #fff;
   padding: 64px 0 80px;
   background-image:
@@ -1012,7 +1006,7 @@ img {
 
 .site-footer__social:hover {
   border-color: #fff;
-  background: var(--infotek-blue);
+  background: var(--brand);
 }
 
 .site-footer__heading {
@@ -1054,7 +1048,7 @@ img {
 }
 
 .site-footer__bottom {
-  background: var(--infotek-blue);
+  background: var(--brand);
   color: #fff;
 }
 
@@ -1145,7 +1139,7 @@ img {
   font-size: clamp(4rem, 22vw, 7rem);
   line-height: 0.85;
   letter-spacing: -0.02em;
-  color: var(--infotek-blue);
+  color: var(--brand);
 }
 
 .not-found__cta {
@@ -1153,14 +1147,14 @@ img {
   align-items: center;
   justify-content: center;
   padding: 0.7rem 1.25rem;
-  background: var(--infotek-blue);
+  background: var(--brand);
   color: #fff;
   font-weight: 600;
   font-size: var(--type-secondary);
 }
 
 .not-found__cta:hover {
-  background: var(--infotek-dark);
+  background: var(--brand-deep);
 }
 
 .not-found__secondary {
@@ -1247,7 +1241,7 @@ img {
 
 .product-card .cta a {
   display: inline-block;
-  background: var(--infotek-blue);
+  background: var(--brand);
   color: #fff;
   font-size: 11px;
   font-weight: 700;
@@ -1257,5 +1251,5 @@ img {
 }
 
 .product-card .cta a:hover {
-  background: var(--infotek-dark);
+  background: var(--brand-deep);
 }

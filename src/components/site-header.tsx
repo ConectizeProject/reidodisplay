@@ -56,7 +56,7 @@ export function SiteHeader ({
   return (
     <header className='site-header'>
       <div className='site-header__top'>
-        <div className='infotek-container site-header__top-inner'>
+        <div className='site-container site-header__top-inner'>
           <div className='site-header__top-left'>
             <a href={`mailto:${email}`} className='site-header__top-link'>
               <MailIcon />
@@ -87,7 +87,7 @@ export function SiteHeader ({
       </div>
 
       <div className='site-header__bar'>
-        <div className='infotek-container site-header__bar-inner'>
+        <div className='site-container site-header__bar-inner'>
           <Link href='/' className='site-header__logo' title={siteName}>
             <Image
               src={logo}
