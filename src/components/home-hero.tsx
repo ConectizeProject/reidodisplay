@@ -30,6 +30,7 @@ export function HomeHero ({
     <>
       <section className='home-hero' aria-labelledby='home-hero-title'>
         <div className='home-hero__bg' aria-hidden />
+        <div className='home-hero__mask-panel' aria-hidden />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src='/hero/mask-shape.png'

@@ -754,16 +754,27 @@ img {
   margin-top: 6px;
 }
 
+.home-hero__mask-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 0;
+  width: min(42vw, 520px);
+  height: 100%;
+  background: var(--infotek-dark);
+  pointer-events: none;
+}
+
 .home-hero__mask-img {
   position: absolute;
   top: 0;
   right: 0;
   z-index: 0;
   height: 100%;
-  width: min(78vw, 480px);
+  width: min(58vw, 760px);
   max-width: none;
   object-fit: cover;
-  object-position: left center;
+  object-position: right center;
   pointer-events: none;
 }
 
@@ -881,11 +892,13 @@ img {
     justify-content: flex-end;
   }
 
+  .home-hero__mask-panel {
+    width: min(36vw, 560px);
+  }
+
   .home-hero__mask-img {
     height: 100%;
-    width: min(48vw, 720px);
-    object-fit: cover;
-    object-position: left center;
+    width: min(52vw, 820px);
   }
 
   .home-hero__man {
