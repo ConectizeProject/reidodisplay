@@ -853,6 +853,22 @@ img {
   padding-bottom: 36px;
 }
 
+@media (max-width: 991px) {
+  .home-hero__mask-panel {
+    top: auto;
+    bottom: 0;
+    width: min(72vw, 320px);
+    height: 42%;
+  }
+
+  .home-hero__mask-img {
+    top: auto;
+    bottom: 0;
+    width: min(92vw, 420px);
+    height: 48%;
+  }
+}
+
 @media (min-width: 992px) {
   .home-hero {
     padding-top: 50px;
