@@ -137,8 +137,8 @@ export function SiteFooter ({
               rel='noreferrer'
               className='theme-btn theme-btn--whatsapp site-footer__quote'
             >
-              <WhatsappIcon size={18} />
-              Falar no WhatsApp
+              <WhatsappIcon size={20} className='wa-icon' />
+              <span>Falar no WhatsApp</span>
               <span aria-hidden>→</span>
             </a>
           </div>

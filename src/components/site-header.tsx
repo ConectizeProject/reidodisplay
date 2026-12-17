@@ -187,8 +187,8 @@ export function SiteHeader ({
               rel='noreferrer'
               className='site-header__cta site-header__cta--whatsapp'
             >
-              <WhatsappIcon size={16} />
-              WhatsApp
+              <WhatsappIcon size={18} className='wa-icon' />
+              <span>WhatsApp</span>
             </a>
           </div>
         </div>

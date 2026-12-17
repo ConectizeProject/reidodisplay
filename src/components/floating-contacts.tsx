@@ -14,7 +14,7 @@ export function FloatingContacts () {
       aria-label='WhatsApp'
       title='WhatsApp'
     >
-      <WhatsappIcon size={26} />
+      <WhatsappIcon size={26} className='wa-icon' />
     </a>
   )
 }

@@ -32,6 +32,13 @@ export function HomeHero ({
         <div className='home-hero__bg' aria-hidden />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
+          src='/hero/mask-shape.png'
+          alt=''
+          className='home-hero__mask-img'
+          aria-hidden
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
           src='/hero/line-shape.png'
           alt=''
           className='home-hero__shape home-hero__shape--line'
@@ -65,8 +72,8 @@ export function HomeHero ({
                 rel='noreferrer'
                 className='theme-btn theme-btn--whatsapp'
               >
-                <WhatsappIcon size={18} />
-                Falar no WhatsApp
+                <WhatsappIcon size={20} className='wa-icon' />
+                <span>Falar no WhatsApp</span>
                 <span aria-hidden>→</span>
               </a>
               <a href={phoneLink} className='home-hero__video'>
@@ -88,13 +95,6 @@ export function HomeHero ({
           </div>
 
           <div className='home-hero__visual'>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src='/hero/mask-shape.png'
-              alt=''
-              className='home-hero__mask-img'
-              aria-hidden
-            />
             <Image
               src='/hero/hero-man.png'
               alt='Técnico especialista em assistência de celulares'

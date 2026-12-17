@@ -7,9 +7,12 @@ export default function HomePage () {
   const whatsappUrl = whatsappGeneralUrl()
   const promoBanners = [
     ...(catalog.home?.banners || []).filter((src) => !src.includes('logo-')),
-  ].filter((src) => src !== '/banners_images/fundo-do-site.jpg')
+  ]
   if (!promoBanners.includes('/banners_images/02.jpg')) {
     promoBanners.push('/banners_images/02.jpg')
+  }
+  if (!promoBanners.includes('/banners_images/fundo-do-site.jpg')) {
+    promoBanners.push('/banners_images/fundo-do-site.jpg')
   }
   const uniquePromos = [...new Set(promoBanners)]
 
