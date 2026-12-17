@@ -858,19 +858,107 @@ img {
   padding-bottom: 36px;
 }
 
+/* Espelha Infotek: mask some ≤991px; texto/CTAs centralizam ≤575px */
 @media (max-width: 991px) {
-  .home-hero__mask-panel {
-    top: auto;
-    bottom: 0;
-    width: min(72vw, 320px);
-    height: 42%;
+  .home-hero {
+    padding-top: 28px;
   }
 
+  .home-hero__mask-panel,
   .home-hero__mask-img {
+    display: none;
+  }
+
+  .home-hero__grid {
+    align-items: start;
+    min-height: 0;
+    gap: 12px;
+  }
+
+  .home-hero__visual {
+    justify-content: center;
+    min-height: 0;
+    margin-bottom: -48px;
+  }
+
+  .home-hero__man {
+    width: min(72%, 320px);
+  }
+
+  .home-hero__shape--dot {
+    right: 6%;
     top: auto;
-    bottom: 0;
-    width: min(92vw, 420px);
-    height: 48%;
+    bottom: 18%;
+    width: min(120px, 28vw);
+    opacity: 0.7;
+  }
+}
+
+@media (max-width: 575px) {
+  .home-hero__copy {
+    max-width: none;
+    margin: 0 auto;
+    padding-bottom: 20px;
+    text-align: center;
+  }
+
+  .home-hero__eyebrow {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .home-hero__title {
+    font-size: clamp(1.85rem, 8vw, 2.1rem);
+    margin-bottom: 16px;
+  }
+
+  .home-hero__lead {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 36ch;
+  }
+
+  .home-hero__actions {
+    justify-content: center;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .home-hero__actions .theme-btn {
+    min-height: 48px;
+    padding: 12px 14px;
+    font-size: 14px;
+    gap: 6px;
+    flex-shrink: 1;
+  }
+
+  .home-hero__video {
+    flex-shrink: 0;
+    gap: 10px;
+  }
+
+  .home-hero__play {
+    width: 44px;
+    height: 44px;
+  }
+
+  .home-hero__video-prefix {
+    display: none;
+  }
+
+  .home-hero__video-label {
+    font-size: 14px;
+  }
+
+  .home-hero__frame {
+    display: none;
+  }
+
+  .home-hero__shape--line {
+    width: min(220px, 70vw);
+    opacity: 0.55;
   }
 }
 
