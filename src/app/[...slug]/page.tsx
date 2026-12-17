@@ -4,6 +4,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Breadcrumb } from '@/components/breadcrumb'
 import { ListingToolbar } from '@/components/listing-toolbar'
+import { PageShell } from '@/components/page-shell'
 import { ProductGrid } from '@/components/product-grid'
 import {
   allPublicPaths,
@@ -76,7 +77,7 @@ export default async function CatchAllPage ({ params, searchParams }: PageProps)
       (item) => item.path !== product.path,
     )
     return (
-      <div>
+      <PageShell>
         <Breadcrumb items={product.breadcrumb} />
         <div className='main-panel grid gap-8 md:grid-cols-2'>
           <div className='flex items-center justify-center'>
@@ -131,7 +132,7 @@ export default async function CatchAllPage ({ params, searchParams }: PageProps)
             <ProductGrid products={related} />
           </section>
         ) : null}
-      </div>
+      </PageShell>
     )
   }
 
@@ -149,7 +150,7 @@ export default async function CatchAllPage ({ params, searchParams }: PageProps)
         : undefined)
 
     return (
-      <div>
+      <PageShell>
         <Breadcrumb items={category.breadcrumb} />
         <h1 className='mb-4 text-2xl font-bold'>{category.h1}</h1>
         <ListingToolbar
@@ -159,53 +160,55 @@ export default async function CatchAllPage ({ params, searchParams }: PageProps)
           subcategories={children}
         />
         <ProductGrid products={products} />
-      </div>
+      </PageShell>
     )
   }
 
   const page = findPage(path)
   if (page) {
     return (
-      <div className='main-panel'>
-        <Breadcrumb items={page.breadcrumb} />
-        <h1 className='mb-4 text-2xl font-bold'>{page.h1}</h1>
-        {page.gallery && page.gallery.length > 0 ? (
-          <div className='mb-6 grid grid-cols-2 gap-3 md:grid-cols-3'>
-            {page.gallery.map((src) => (
-              <Image
-                key={src}
-                src={src}
-                alt={page.h1}
-                width={400}
-                height={300}
-                className='h-auto w-full rounded object-cover'
-              />
-            ))}
-          </div>
-        ) : null}
-        {page.body ? (
-          <div className='prose-site whitespace-pre-line text-[#444]'>
-            {page.path.includes('Como-Comprar')
-              ? page.body.replace(
-                /carrinho|login|cadastro/gi,
-                'consulta pelo WhatsApp',
-              )
-              : page.body}
-          </div>
-        ) : (
-          <p className='text-[#666]'>Conteúdo institucional.</p>
-        )}
-        {page.path.includes('Como-Comprar') ? (
-          <p className='mt-4 rounded bg-[#f7f7f7] p-3 text-sm'>
-            Os preços são sob consulta. Para solicitar um orçamento, fale conosco
-            pelo WhatsApp ou pela página de{' '}
-            <Link href='/contato' className='underline'>
-              contato
-            </Link>
-            .
-          </p>
-        ) : null}
-      </div>
+      <PageShell>
+        <div className='main-panel'>
+          <Breadcrumb items={page.breadcrumb} />
+          <h1 className='mb-4 text-2xl font-bold'>{page.h1}</h1>
+          {page.gallery && page.gallery.length > 0 ? (
+            <div className='mb-6 grid grid-cols-2 gap-3 md:grid-cols-3'>
+              {page.gallery.map((src) => (
+                <Image
+                  key={src}
+                  src={src}
+                  alt={page.h1}
+                  width={400}
+                  height={300}
+                  className='h-auto w-full rounded object-cover'
+                />
+              ))}
+            </div>
+          ) : null}
+          {page.body ? (
+            <div className='prose-site whitespace-pre-line text-[#444]'>
+              {page.path.includes('Como-Comprar')
+                ? page.body.replace(
+                  /carrinho|login|cadastro/gi,
+                  'consulta pelo WhatsApp',
+                )
+                : page.body}
+            </div>
+          ) : (
+            <p className='text-[#666]'>Conteúdo institucional.</p>
+          )}
+          {page.path.includes('Como-Comprar') ? (
+            <p className='mt-4 rounded bg-[#f7f7f7] p-3 text-sm'>
+              Os preços são sob consulta. Para solicitar um orçamento, fale conosco
+              pelo WhatsApp ou pela página de{' '}
+              <Link href='/contato' className='underline'>
+                contato
+              </Link>
+              .
+            </p>
+          ) : null}
+        </div>
+      </PageShell>
     )
   }
 

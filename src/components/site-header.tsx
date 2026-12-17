@@ -2,187 +2,276 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import type { MenuItem } from '@/lib/types'
-import { SearchForm } from '@/components/search-form'
-
-function formatPhone (phone: string) {
-  const digits = phone.replace(/\D/g, '')
-  if (digits.length === 10) {
-    return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`
-  }
-  if (digits.length === 11) {
-    return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`
-  }
-  return phone
-}
+import { HeaderSearch } from '@/components/header-search'
+import { WhatsappIcon } from '@/components/whatsapp-icon'
+import { formatPhone, getSocialLinks, telHref } from '@/lib/contact'
+import { getHeaderServices } from '@/lib/nav'
 
 export function SiteHeader ({
   siteName,
+  tagline,
   phone,
+  email,
   whatsappUrl,
   logo,
   menu,
+  brand,
 }: {
   siteName: string
+  tagline: string
   phone: string
+  email: string
   whatsappUrl: string
   logo: string
   menu: MenuItem[]
+  brand: Record<string, string | null>
 }) {
-  const [isOpen, setIsOpen] = useState(false)
-  const menuId = useId()
   const phoneLabel = formatPhone(phone)
+  const phoneLink = telHref(phone)
+  const socialLinks = getSocialLinks(brand)
+  const services = getHeaderServices(menu)
+  const [isServicesOpen, setIsServicesOpen] = useState(false)
+  const servicesId = useId()
+  const servicesRef = useRef<HTMLLIElement>(null)
+
+  useEffect(() => {
+    function onPointerDown (event: MouseEvent) {
+      if (!servicesRef.current?.contains(event.target as Node)) {
+        setIsServicesOpen(false)
+      }
+    }
+    function onKeyDown (event: KeyboardEvent) {
+      if (event.key === 'Escape') setIsServicesOpen(false)
+    }
+    document.addEventListener('mousedown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [])
 
   return (
     <header className='site-header'>
-      <div className='site-header__utility hidden md:block'>
-        <div className='shop-width flex items-center justify-between gap-4 px-4 py-2 text-[0.8125rem] text-[var(--muted)]'>
-          <p className='m-0'>
-            <span className='type-brand text-[0.9rem] font-semibold tracking-[0.06em] text-[var(--brand)] uppercase'>
-              {siteName}
-            </span>
-            <span className='mx-2 text-[var(--border)]' aria-hidden>
-              ·
-            </span>
-            <a href={`tel:${phone}`} className='text-[var(--foreground)] hover:underline'>
-              {phoneLabel}
+      <div className='site-header__top'>
+        <div className='infotek-container site-header__top-inner'>
+          <div className='site-header__top-left'>
+            <a href={`mailto:${email}`} className='site-header__top-link'>
+              <MailIcon />
+              <span>{email}</span>
             </a>
-          </p>
-          <nav aria-label='Atalhos' className='flex items-center gap-5'>
-            <a
-              href={whatsappUrl}
-              target='_blank'
-              rel='noreferrer'
-              className='hover:underline'
-            >
-              WhatsApp
+            <a href={phoneLink} className='site-header__top-link'>
+              <PhoneIcon />
+              <span>{phoneLabel}</span>
             </a>
-            <Link href='/contato' className='hover:underline'>
-              Contato
-            </Link>
+          </div>
+          <nav aria-label='Redes sociais' className='site-header__top-right'>
+            <span className='site-header__follow'>Siga-nos:</span>
+            {socialLinks.map((item) => (
+              <a
+                key={item.key}
+                href={item.href || undefined}
+                target='_blank'
+                rel='noreferrer'
+                className='site-header__social'
+                aria-label={item.label}
+                title={item.label}
+              >
+                <SocialGlyph name={item.key} />
+              </a>
+            ))}
           </nav>
         </div>
       </div>
 
-      <div className='shop-width px-4 py-4 md:py-5'>
-        <div className='grid items-center gap-4 md:grid-cols-[minmax(0,220px)_minmax(0,1fr)_minmax(0,200px)]'>
-          <Link
-            href='/'
-            className='inline-flex flex-col items-center gap-1 justify-self-center md:items-start md:justify-self-start'
-            title={siteName}
-          >
+      <div className='site-header__bar'>
+        <div className='infotek-container site-header__bar-inner'>
+          <Link href='/' className='site-header__logo' title={siteName}>
             <Image
               src={logo}
               alt={siteName}
-              width={210}
-              height={90}
-              className='h-[72px] w-auto object-contain md:h-[88px]'
+              width={198}
+              height={72}
+              className='site-header__logo-img'
               priority
             />
-            <span className='site-header__brand-mark text-[0.7rem] md:sr-only'>
-              {siteName}
+            <span className='sr-only'>
+              {siteName}. {tagline}
             </span>
           </Link>
 
-          <SearchForm />
+          <nav className='site-header__nav' aria-label='Menu principal'>
+            <ul className='site-header__menu'>
+              <li
+                ref={servicesRef}
+                className='site-header__item site-header__item--services'
+                data-open={isServicesOpen}
+                onMouseEnter={() => {
+                  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                    setIsServicesOpen(true)
+                  }
+                }}
+                onMouseLeave={() => {
+                  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                    setIsServicesOpen(false)
+                  }
+                }}
+              >
+                <button
+                  type='button'
+                  className='site-header__link site-header__link--button'
+                  aria-expanded={isServicesOpen}
+                  aria-controls={servicesId}
+                  onClick={() => {
+                    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+                    if (canHover) {
+                      setIsServicesOpen(true)
+                      return
+                    }
+                    setIsServicesOpen((value) => !value)
+                  }}
+                >
+                  Serviços
+                  <ChevronIcon />
+                </button>
+                <div
+                  id={servicesId}
+                  className='site-header__mega'
+                  hidden={!isServicesOpen}
+                >
+                  <ul className='site-header__mega-list'>
+                    {services.map((item) => (
+                      <li key={item.path} className='site-header__mega-item'>
+                        <Link
+                          href={`/${item.path}`}
+                          className='site-header__mega-title'
+                          onClick={() => setIsServicesOpen(false)}
+                        >
+                          {item.name}
+                        </Link>
+                        {item.children.length > 0 ? (
+                          <ul className='site-header__mega-children'>
+                            {item.children.map((child) => (
+                              <li key={child.path}>
+                                <Link
+                                  href={`/${child.path}`}
+                                  className='site-header__mega-child'
+                                  onClick={() => setIsServicesOpen(false)}
+                                >
+                                  {child.name}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : null}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <Link href='/contato' className='site-header__link'>
+                  Contato
+                </Link>
+              </li>
+            </ul>
+          </nav>
 
-          <a
-            href={whatsappUrl}
-            target='_blank'
-            rel='noreferrer'
-            className='hidden flex-col items-end justify-center gap-0.5 text-right md:flex'
-          >
-            <span className='type-brand text-[0.7rem] font-semibold tracking-[0.12em] text-[var(--muted)] uppercase'>
-              Fale conosco
-            </span>
-            <span className='text-[0.95rem] font-semibold text-[var(--foreground)]'>
-              Sob consulta
-            </span>
-            <span className='mt-1 inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold text-[var(--accent-contact-ink)]'>
-              <span
-                className='inline-block h-2 w-2 bg-[var(--whatsapp)]'
-                aria-hidden
-              />
-              WhatsApp
-            </span>
-          </a>
+          <div className='site-header__actions'>
+            <HeaderSearch />
+            <a
+              href={whatsappUrl}
+              target='_blank'
+              rel='noreferrer'
+              className='site-header__cta site-header__cta--whatsapp'
+            >
+              <WhatsappIcon size={18} className='wa-icon' />
+              <span>WhatsApp</span>
+            </a>
+          </div>
         </div>
       </div>
-
-      <nav className='site-header__nav' aria-label='Categorias'>
-        <div className='shop-width px-2 md:px-3'>
-          <div className='md:hidden'>
-            <button
-              type='button'
-              className='flex w-full items-center justify-between px-3 py-3 type-brand text-[0.95rem] font-semibold tracking-[0.08em] uppercase'
-              aria-expanded={isOpen}
-              aria-controls={menuId}
-              onClick={() => setIsOpen((value) => !value)}
-            >
-              <span>Todas as categorias</span>
-              <span aria-hidden className='text-lg leading-none'>
-                {isOpen ? '−' : '+'}
-              </span>
-            </button>
-          </div>
-
-          <div
-            id={menuId}
-            className='site-header__menu-panel'
-            data-open={isOpen}
-          >
-            <ul className='flex flex-col md:flex-row md:flex-wrap md:items-stretch md:justify-center'>
-              <li className='group relative hidden md:block'>
-                <span className='flex cursor-default items-center gap-2 px-3 py-3 type-brand text-[0.8125rem] font-semibold tracking-[0.08em] uppercase opacity-90'>
-                  Categorias
-                </span>
-                <ul className='site-header__dropdown absolute left-0 z-30 hidden min-w-[240px] py-2 group-hover:block group-focus-within:block'>
-                  {menu.map((item) => (
-                    <li key={`all-${item.path}`}>
-                      <Link
-                        href={`/${item.path}`}
-                        className='site-header__nav-link block px-4 py-2 text-[0.875rem]'
-                      >
-                        {item.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-
-              {menu.map((item) => (
-                <li
-                  key={item.path}
-                  className='group relative border-t border-white/10 md:border-t-0'
-                >
-                  <Link
-                    href={`/${item.path}`}
-                    className='site-header__nav-link block px-2.5 py-2.5 type-brand text-[0.75rem] font-semibold tracking-[0.04em] uppercase md:py-3'
-                    onClick={() => setIsOpen(false)}
-                  >
-                    {item.name}
-                  </Link>
-                  {item.children.length > 0 ? (
-                    <ul className='site-header__dropdown absolute left-0 z-30 hidden min-w-[220px] py-2 group-hover:block group-focus-within:block'>
-                      {item.children.map((child) => (
-                        <li key={child.path}>
-                          <Link
-                            href={`/${child.path}`}
-                            className='site-header__nav-link block px-4 py-2 text-[0.875rem] font-normal normal-case tracking-normal'
-                          >
-                            {child.name}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </nav>
     </header>
+  )
+}
+
+function ChevronIcon () {
+  return (
+    <svg
+      className='site-header__chevron'
+      width='14'
+      height='14'
+      viewBox='0 0 24 24'
+      fill='none'
+      aria-hidden
+    >
+      <path
+        d='M6 9l6 6 6-6'
+        stroke='currentColor'
+        strokeWidth='2.4'
+        strokeLinecap='round'
+        strokeLinejoin='round'
+      />
+    </svg>
+  )
+}
+
+function MailIcon () {
+  return (
+    <svg width='15' height='15' viewBox='0 0 24 24' fill='none' aria-hidden>
+      <path
+        d='M4 6h16v12H4V6Zm0 0 8 7 8-7'
+        stroke='currentColor'
+        strokeWidth='1.7'
+        strokeLinecap='round'
+        strokeLinejoin='round'
+      />
+    </svg>
+  )
+}
+
+function PhoneIcon () {
+  return (
+    <svg width='15' height='15' viewBox='0 0 24 24' fill='none' aria-hidden>
+      <path
+        d='M7 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16.5 12l4 1.5V17a2 2 0 0 1-2 2A15 15 0 0 1 5 6a2 2 0 0 1 2-2Z'
+        stroke='currentColor'
+        strokeWidth='1.7'
+        strokeLinecap='round'
+        strokeLinejoin='round'
+      />
+    </svg>
+  )
+}
+
+function SocialGlyph ({ name }: { name: string }) {
+  if (name === 'facebook') {
+    return (
+      <svg width='14' height='14' viewBox='0 0 24 24' fill='currentColor' aria-hidden>
+        <path d='M14 9h3V6h-3c-1.7 0-3 1.3-3 3v2H9v3h2v7h3v-7h2.5l.5-3H14V9Z' />
+      </svg>
+    )
+  }
+  if (name === 'instagram') {
+    return (
+      <svg width='14' height='14' viewBox='0 0 24 24' fill='none' aria-hidden>
+        <rect x='3.5' y='3.5' width='17' height='17' rx='5' stroke='currentColor' strokeWidth='1.7' />
+        <circle cx='12' cy='12' r='4' stroke='currentColor' strokeWidth='1.7' />
+        <circle cx='17.2' cy='6.8' r='1' fill='currentColor' />
+      </svg>
+    )
+  }
+  return (
+    <svg width='14' height='14' viewBox='0 0 24 24' fill='currentColor' aria-hidden>
+      <path d='M10 15.5v-7l6 3.5-6 3.5Z' />
+      <path
+        d='M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-11Z'
+        fill='none'
+        stroke='currentColor'
+        strokeWidth='1.7'
+      />
+    </svg>
   )
 }
