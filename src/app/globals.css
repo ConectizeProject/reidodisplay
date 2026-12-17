@@ -610,7 +610,7 @@ img {
 
 .home-hero__shape--line {
   left: 0;
-  top: 24px;
+  top: 0;
   width: min(330px, 55vw);
   height: auto;
   opacity: 0.9;
@@ -703,6 +703,7 @@ img {
   align-items: center;
   gap: 18px;
   color: var(--infotek-dark);
+  line-height: 1;
 }
 
 .home-hero__play {
@@ -716,6 +717,7 @@ img {
   background: var(--infotek-blue);
   color: #fff;
   flex-shrink: 0;
+  align-self: center;
 }
 
 .home-hero__play::before,
@@ -741,17 +743,22 @@ img {
 .home-hero__video-label {
   position: relative;
   display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   font-size: 16px;
   font-weight: 700;
+  line-height: 1;
+  padding-bottom: 14px;
 }
 
 .home-hero__frame {
+  position: absolute;
+  left: 0;
+  bottom: 0;
   display: block;
   width: 57px;
   height: auto;
-  margin-top: 6px;
+  margin: 0;
+  pointer-events: none;
 }
 
 .home-hero__mask-panel {
@@ -761,7 +768,7 @@ img {
   z-index: 0;
   width: min(42vw, 520px);
   height: 100%;
-  background: var(--infotek-dark);
+  background: none;
   pointer-events: none;
 }
 
@@ -913,7 +920,7 @@ img {
   }
 
   .home-hero__mask-img {
-    height: 100%;
+    height: 107%;
     width: min(52vw, 820px);
   }
 
