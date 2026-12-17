@@ -82,7 +82,8 @@ export function HomeHero ({
                   <span className='home-hero__play-icon'>☎</span>
                 </span>
                 <span className='home-hero__video-label'>
-                  Ligar {phoneLabel}
+                  <span className='home-hero__video-prefix'>Ligar </span>
+                  {phoneLabel}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src='/hero/frame.png'
