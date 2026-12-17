@@ -21,6 +21,9 @@ const nextConfig: NextConfig = {
       {
         pathname: '/media/**',
       },
+      {
+        pathname: '/hero/**',
+      },
     ],
   },
   turbopack: {

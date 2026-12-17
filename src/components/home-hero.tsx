@@ -1,6 +1,6 @@
 import Image from 'next/image'
-import Link from 'next/link'
 import { formatPhone, telHref } from '@/lib/contact'
+import { WhatsappIcon } from '@/components/whatsapp-icon'
 
 const MARQUEE = [
   'Troca de vidro',
@@ -12,19 +12,16 @@ const MARQUEE = [
 ]
 
 export function HomeHero ({
-  siteName,
-  tagline,
   description,
   phone,
   whatsappUrl,
-  logo,
 }: {
-  siteName: string
-  tagline: string
+  siteName?: string
+  tagline?: string
   description: string
   phone: string
   whatsappUrl: string
-  logo: string
+  logo?: string
 }) {
   const phoneLabel = formatPhone(phone)
   const phoneLink = telHref(phone)
@@ -32,14 +29,21 @@ export function HomeHero ({
   return (
     <>
       <section className='home-hero' aria-labelledby='home-hero-title'>
-        <div className='home-hero__decor home-hero__decor--lines' aria-hidden />
-        <div className='home-hero__decor home-hero__decor--dots' aria-hidden>
-          <span className='dot dot--red' />
-          <span className='dot dot--blue' />
-          <span className='dot dot--purple' />
-          <span className='dot dot--orange' />
-          <span className='dot dot--cyan' />
-        </div>
+        <div className='home-hero__bg' aria-hidden />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src='/hero/line-shape.png'
+          alt=''
+          className='home-hero__shape home-hero__shape--line'
+          aria-hidden
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src='/hero/dot-shape.png'
+          alt=''
+          className='home-hero__shape home-hero__shape--dot'
+          aria-hidden
+        />
 
         <div className='infotek-container home-hero__grid'>
           <div className='home-hero__copy'>
@@ -48,7 +52,7 @@ export function HomeHero ({
               Especialista em telas e vidros
             </p>
             <h1 id='home-hero-title' className='home-hero__title'>
-              Excelência em telas para o seu sucesso
+              Excelência em assistência técnica para o seu celular
             </h1>
             <p className='home-hero__lead'>
               {description} Atendimento em Belo Horizonte com consulta rápida
@@ -59,8 +63,9 @@ export function HomeHero ({
                 href={whatsappUrl}
                 target='_blank'
                 rel='noreferrer'
-                className='theme-btn'
+                className='theme-btn theme-btn--whatsapp'
               >
+                <WhatsappIcon size={18} />
                 Falar no WhatsApp
                 <span aria-hidden>→</span>
               </a>
@@ -70,31 +75,34 @@ export function HomeHero ({
                 </span>
                 <span className='home-hero__video-label'>
                   Ligar {phoneLabel}
-                  <i className='home-hero__squiggle' aria-hidden />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src='/hero/frame.png'
+                    alt=''
+                    className='home-hero__frame'
+                    aria-hidden
+                  />
                 </span>
               </a>
             </div>
           </div>
 
-          <div className='home-hero__visual' aria-hidden>
-            <div className='home-hero__mask'>
-              <div className='home-hero__mesh' />
-              <div className='home-hero__brand-card'>
-                <Image
-                  src={logo}
-                  alt=''
-                  width={280}
-                  height={120}
-                  className='home-hero__brand-logo'
-                  priority
-                />
-                <p className='home-hero__brand-name'>{siteName}</p>
-                <p className='home-hero__brand-tag'>{tagline}</p>
-                <Link href='/contato' className='home-hero__brand-link'>
-                  Contato →
-                </Link>
-              </div>
-            </div>
+          <div className='home-hero__visual'>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src='/hero/mask-shape.png'
+              alt=''
+              className='home-hero__mask-img'
+              aria-hidden
+            />
+            <Image
+              src='/hero/hero-man.png'
+              alt='Técnico especialista em assistência de celulares'
+              width={518}
+              height={786}
+              className='home-hero__man'
+              priority
+            />
           </div>
         </div>
       </section>

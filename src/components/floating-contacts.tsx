@@ -1,4 +1,5 @@
 import { getSite } from '@/lib/catalog'
+import { WhatsappIcon } from '@/components/whatsapp-icon'
 
 export function FloatingContacts () {
   const site = getSite()
@@ -9,11 +10,11 @@ export function FloatingContacts () {
       href={whatsapp}
       target='_blank'
       rel='noreferrer'
-      className='fixed bottom-5 left-4 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--whatsapp)] text-sm font-bold text-white shadow-md hover:brightness-95'
+      className='floating-whatsapp'
       aria-label='WhatsApp'
       title='WhatsApp'
     >
-      WA
+      <WhatsappIcon size={26} />
     </a>
   )
 }

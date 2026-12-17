@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import type { Catalog, MenuItem } from '@/lib/types'
+import { WhatsappIcon } from '@/components/whatsapp-icon'
 import { formatPhone, getSocialLinks, telHref } from '@/lib/contact'
 import { formatNavLabel, getHeaderServices } from '@/lib/nav'
 
@@ -134,8 +135,9 @@ export function SiteFooter ({
               href={whatsappUrl}
               target='_blank'
               rel='noreferrer'
-              className='theme-btn site-footer__quote'
+              className='theme-btn theme-btn--whatsapp site-footer__quote'
             >
+              <WhatsappIcon size={18} />
               Falar no WhatsApp
               <span aria-hidden>→</span>
             </a>

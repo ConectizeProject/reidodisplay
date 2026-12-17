@@ -1,10 +1,9 @@
 import { HomeHero } from '@/components/home-hero'
-import { getBrand, getCatalog, whatsappGeneralUrl } from '@/lib/catalog'
+import { getCatalog, whatsappGeneralUrl } from '@/lib/catalog'
 
 export default function HomePage () {
   const catalog = getCatalog()
   const site = catalog.site
-  const brand = getBrand()
   const whatsappUrl = whatsappGeneralUrl()
   const promoBanners = [
     ...(catalog.home?.banners || []).filter((src) => !src.includes('logo-')),
@@ -17,12 +16,9 @@ export default function HomePage () {
   return (
     <div>
       <HomeHero
-        siteName={site.name}
-        tagline={site.tagline || 'Especializada em telas para celular'}
         description={site.description}
         phone={site.phone}
         whatsappUrl={whatsappUrl}
-        logo={brand.logo || '/imagens_do_site/logos-site.png'}
       />
 
       <div className='infotek-container home-promos'>

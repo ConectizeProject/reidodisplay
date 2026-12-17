@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useEffect, useId, useRef, useState } from 'react'
 import type { MenuItem } from '@/lib/types'
 import { HeaderSearch } from '@/components/header-search'
+import { WhatsappIcon } from '@/components/whatsapp-icon'
 import { formatPhone, getSocialLinks, telHref } from '@/lib/contact'
 import { getHeaderServices } from '@/lib/nav'
 
@@ -184,8 +185,9 @@ export function SiteHeader ({
               href={whatsappUrl}
               target='_blank'
               rel='noreferrer'
-              className='site-header__cta'
+              className='site-header__cta site-header__cta--whatsapp'
             >
+              <WhatsappIcon size={16} />
               WhatsApp
             </a>
           </div>
