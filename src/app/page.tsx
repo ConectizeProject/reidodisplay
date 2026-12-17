@@ -24,7 +24,7 @@ export default function HomePage () {
         whatsappUrl={whatsappUrl}
       />
 
-      <div className='infotek-container home-promos'>
+      <div className='site-container home-promos'>
         {uniquePromos.map((src) => {
           const isPromo = src.includes('02.jpg')
           const image = (

@@ -34,7 +34,7 @@ export function SiteFooter ({
   return (
     <footer className='site-footer'>
       <div className='site-footer__cta'>
-        <div className='infotek-container site-footer__cta-inner'>
+        <div className='site-container site-footer__cta-inner'>
           <div className='site-footer__cta-copy'>
             <h2 className='site-footer__cta-title'>
               Fale com a {site.name} e resolva sua tela hoje
@@ -57,7 +57,7 @@ export function SiteFooter ({
       </div>
 
       <div className='site-footer__widgets'>
-        <div className='infotek-container site-footer__grid'>
+        <div className='site-container site-footer__grid'>
           <div className='site-footer__col'>
             {brand.logo ? (
               <Image
@@ -146,7 +146,7 @@ export function SiteFooter ({
       </div>
 
       <div className='site-footer__bottom'>
-        <div className='infotek-container site-footer__bottom-inner'>
+        <div className='site-container site-footer__bottom-inner'>
           <p className='m-0'>
             © {new Date().getFullYear()} {site.name}. Todos os direitos reservados.
           </p>

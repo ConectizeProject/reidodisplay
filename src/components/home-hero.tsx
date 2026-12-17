@@ -53,7 +53,7 @@ export function HomeHero ({
           aria-hidden
         />
 
-        <div className='infotek-container home-hero__grid'>
+        <div className='site-container home-hero__grid'>
           <div className='home-hero__copy'>
             <p className='home-hero__eyebrow'>
               <span className='home-hero__eyebrow-pill' aria-hidden />
